@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernando Jukoski – Artífice-Bardo do Front-end</title>
+<meta name="description" content="Portfólio de Fernando Iori Jukoski: desenvolvimento front-end, UX/UI, RPG e música.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --bg:#17121F; --panel:#241B33; --panel2:#2E2342; --ink:#F3ECFF; --muted:#B5A6D1;
+  --line:#4A3A6B; --magenta:#FF5FA2; --gold:#FFD166; --teal:#4FE0C0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:1.05rem;line-height:1.65;
+  background-image:radial-gradient(var(--panel) 1px,transparent 1px);background-size:22px 22px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.px{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;line-height:1.2}
+/* moldura "pixel" */
+.box{background:var(--panel);border:3px solid var(--line);box-shadow:5px 5px 0 #0C0812;padding:22px}
+
+nav{border-bottom:3px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:14px}
+nav .px{font-size:1.2rem;text-decoration:none;color:var(--gold)}
+nav ul{display:flex;gap:20px;list-style:none;font-weight:500;font-size:.95rem}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+
+.hero{padding:56px 0 40px}
+.ficha{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:start}
+.avatar{aspect-ratio:1;background:var(--panel2);border:3px solid var(--gold);display:grid;place-items:center;font-size:3.6rem;color:var(--gold);box-shadow:5px 5px 0 #0C0812;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
+.ficha h1{font-size:clamp(2.2rem,6vw,3.8rem);letter-spacing:-.01em}
+.classe{color:var(--magenta);font-size:1.3rem;margin:6px 0 14px}
+.ficha p{color:var(--muted);max-width:56ch}
+.dados{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:18px;font-size:.95rem}
+.dados b{color:var(--gold);font-weight:700}
+.acoes{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.btn{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;font-size:1rem;padding:11px 20px;border:3px solid var(--ink);background:var(--magenta);color:#17121F;text-decoration:none;box-shadow:4px 4px 0 #0C0812;cursor:pointer;display:inline-block}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0C0812}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #0C0812}
+.btn.alt{background:var(--panel);color:var(--ink)}
+
+section{padding:46px 0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:24px;color:var(--gold)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.box h3{font-size:1.25rem;margin-bottom:10px}
+.box p{color:var(--muted)}
+
+.attr{list-style:none;display:grid;gap:10px}
+.attr li{display:flex;justify-content:space-between;gap:10px;border-bottom:2px dashed var(--line);padding-bottom:6px}
+.attr .nv{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;color:var(--teal);white-space:nowrap}
+.itens{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.itens li{border:2px solid var(--line);background:var(--panel2);padding:4px 10px;font-size:.9rem}
+
+.quest .status{font-family:'Chakra Petch',system-ui,sans-serif;font-size:.82rem;font-weight:700;display:inline-block;margin-bottom:8px;padding:2px 8px;border:2px solid currentColor}
+.quest .ok{color:var(--teal)} .quest .prog{color:var(--gold)} .quest .sec{color:var(--magenta)}
+.quest .stack{font-size:.85rem;color:var(--ink);margin-top:10px}
+.quest-link{display:inline-flex;margin-top:12px;padding:7px 12px;border:2px solid var(--line);color:var(--gold);font-weight:700;text-decoration:none}
+.quest-link:hover{background:var(--panel2);color:var(--ink)}
+.quest.pend{border-style:dashed;box-shadow:none}
+
+.hist{list-style:none;display:grid;gap:22px}
+.hist > li{display:grid;grid-template-columns:150px 1fr;gap:18px}
+.hist .quando{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;color:var(--teal)}
+.hist ul{padding-left:18px;color:var(--muted)}
+.hist h3{font-size:1.15rem}
+
+.musica p{max-width:60ch;margin-bottom:18px}
+.teclado{display:flex;gap:6px;flex-wrap:wrap}
+.tecla{width:46px;height:78px;background:var(--ink);color:#17121F;border:3px solid #0C0812;font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-shadow:3px 3px 0 #0C0812}
+.tecla:nth-child(even){background:var(--magenta)}
+.tecla:active,.tecla.on{transform:translateY(3px);box-shadow:none}
+.dado{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#resultado{font-family:'Chakra Petch',system-ui,sans-serif;font-size:2.2rem;font-weight:700;color:var(--gold);min-width:3ch}
+#frase{color:var(--muted)}
+
+footer{border-top:3px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem}
+
+@media (max-width:760px){
+  .ficha{grid-template-columns:1fr}.avatar{width:140px}
+  .hist > li{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ===== Dinamismo e organização ===== */
+.xp-bar{position:fixed;top:0;left:0;right:0;height:5px;background:#0C0812;z-index:30}
+#xp-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold),var(--magenta))}
+nav ul a{display:block;padding:6px 0;border-bottom:3px solid transparent}
+nav ul a.ativo{color:var(--gold);border-bottom-color:var(--gold)}
+.menu-btn{display:none;width:44px;height:44px;border:3px solid var(--line);background:var(--panel);place-content:center;gap:5px;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:3px;background:var(--ink)}
+
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.flutuantes i{position:absolute;color:var(--line);opacity:.8;animation:flutuar 5s steps(6) infinite alternate}
+.flutuantes .pxi{width:52px;height:52px}
+.flutuantes i:nth-child(1){top:14%;right:6%}
+.flutuantes i:nth-child(2){top:58%;right:14%;animation-delay:-1.5s}
+.flutuantes i:nth-child(3){top:30%;right:30%;animation-delay:-3s}
+.flutuantes i:nth-child(4){top:76%;right:4%;animation-delay:-2s}
+@keyframes flutuar{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-16px) rotate(6deg)}}
+.digita{margin-top:10px;font-weight:700;color:var(--teal);min-height:1.7em}
+.cursor{display:inline-block;width:9px;height:1.1em;background:var(--teal);vertical-align:text-bottom;margin-left:3px;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+
+h2{display:flex;align-items:center}
+.h2-icone{display:inline-flex;margin-right:12px;color:var(--magenta)}
+.h2-icone .pxi{width:.9em;height:.9em}
+
+.attr li{align-items:center}
+.pips{display:flex;gap:4px;margin-left:auto;margin-right:14px}
+.pips b{width:16px;height:8px;background:var(--line);transform-origin:left}
+.pips b.on{background:var(--teal)}
+.js .pips b.on{transform:scaleX(0);transition:transform .3s steps(4);transition-delay:calc(var(--i) * 110ms + 250ms)}
+.js .vis .pips b.on{transform:none}
+
+.quest{position:relative;transition:translate .15s}
+.quest:hover{translate:-3px -3px}
+.quest.pend:hover{translate:none}
+.quest-icone{position:absolute;right:16px;top:16px;color:var(--gold)}
+.quest-icone .pxi{width:30px;height:30px}
+.quest.pend .quest-icone{color:var(--muted)}
+
+.hist{position:relative}
+.hist::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;background:var(--line)}
+.hist > li{position:relative;grid-template-columns:1fr;gap:6px;padding-left:38px}
+.hist > li::before{content:"";position:absolute;left:0;top:6px;width:19px;height:19px;background:var(--gold);border:3px solid var(--bg)}
+@media (min-width:761px){
+  .hist::before{left:146px}
+  .hist > li{grid-template-columns:130px 1fr;gap:34px;padding-left:0}
+  .hist > li::before{left:138px}
+}
+
+.js .rev{opacity:0;transform:translateY(22px);transition:opacity .45s steps(5),transform .45s steps(5);transition-delay:var(--d,0ms)}
+.js .rev.vis{opacity:1;transform:none}
+
+#resultado{display:inline-block;min-width:2ch;text-align:center}
+#resultado.sacode{animation:sacudir .35s steps(4) infinite;color:var(--magenta)}
+@keyframes sacudir{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(14deg) translateY(-8px)}50%{transform:rotate(-12deg) translateY(0)}75%{transform:rotate(9deg) translateY(-5px)}100%{transform:rotate(0)}}
+
+@media (max-width:760px){
+  .menu-btn{display:grid}
+  nav ul{display:none;position:absolute;left:12px;right:12px;top:68px;flex-direction:column;gap:0;padding:10px 16px;background:var(--panel);border:3px solid var(--line);box-shadow:5px 5px 0 #0C0812}
+  nav ul.aberto{display:flex}
+  .flutuantes i{opacity:.35}
+  .flutuantes i:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .flutuantes i,.cursor,#resultado.sacode{animation:none}
+  .js .rev{opacity:1;transform:none;transition:none}
+  .js .pips b.on{transform:none;transition:none}
+  .quest{transition:none}
+}
+
+#missoes .grade{align-items:stretch}
+.quest{display:flex;flex-direction:column;align-items:flex-start}
+.quest .stack{margin-bottom:14px}
+.quest-link{margin-top:auto}
+@media (min-width:1500px){.wrap{max-width:1200px}}
+</style>
+</head>
+<body>
+<div class="xp-bar" aria-hidden="true"><div id="xp-fill"></div></div>
+<nav>
+  <div class="wrap">
+    <a class="px" href="#topo">FJ.exe</a>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul id="menu">
+      <li><a href="#atributos">Atributos</a></li>
+      <li><a href="#missoes">Missões</a></li>
+      <li><a href="#historico">Histórico</a></li>
+      <li><a href="#taverna">Taverna</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="topo">
+  <div class="hero">
+    <div class="flutuantes" aria-hidden="true"><i data-icone="espada"></i><i data-icone="nota"></i><i data-icone="dado"></i><i data-icone="estrela"></i></div>
+    <div class="wrap ficha">
+      <!-- Para usar sua foto: troque a linha abaixo por <div class="avatar"><img src="foto.jpg" alt="Foto de Fernando"></div> -->
+      <div class="avatar px" aria-hidden="true">FJ</div>
+      <div>
+        <h1>Fernando Iori Jukoski</h1>
+        <p class="classe px">Classe: Artífice-Bardo</p>
+        <p class="digita">Buscando missão em <span id="digita">Front-end</span><span class="cursor" aria-hidden="true"></span></p>
+        <p>Construo interfaces como quem monta uma campanha de RPG: com regras claras, um pouco de criatividade e música ao fundo. Sou Tecnólogo em Análise e Desenvolvimento de Sistemas e busco minha primeira missão em front-end, desenvolvimento web, UX/UI ou TI.</p>
+        <div class="dados">
+          <span><b>Base:</b> Nova Cantu, PR</span>
+          <span><b>Idiomas:</b> Português, Inglês</span>
+          <span><b>Interesses:</b> RPG, tecnologia, música</span>
+        </div>
+        <div class="acoes">
+          <a class="btn" href="#missoes">Ver missões</a>
+          <a class="btn alt" href="#contato">Recrutar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="atributos">
+    <div class="wrap">
+      <h2>Ficha de personagem</h2>
+      <div class="grade">
+        <div class="box">
+          <h3>Atributos</h3>
+          <ul class="attr">
+            <li>HTML <span class="nv">Nv. 3</span></li>
+            <li>CSS <span class="nv">Nv. 3</span></li>
+            <li>JavaScript <span class="nv">Nv. 1</span></li>
+            <li>Python <span class="nv">Nv. 1</span></li>
+            <li>Excel <span class="nv">Nv. 1</span></li>
+            <li>Inglês <span class="nv">Nv. 3</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Inventário</h3>
+          <ul class="itens">
+            <li>Montagem de PCs</li><li>Manutenção de notebooks</li><li>Manutenção de celulares</li>
+            <li>Suporte técnico</li><li>Inventário de TI</li><li>Planilhas</li><li>Impressoras</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Em treinamento</h3>
+          <p>JavaScript e design de interfaces. Cada projeto novo aqui no portfólio é XP ganho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="missoes">
+    <div class="wrap">
+      <h2>Quadro de missões</h2>
+      <div class="grade">
+        <article class="box quest">
+          <i class="quest-icone" data-icone="estrela"></i>
+          <span class="status ok">CONCLUÍDA</span>
+          <h3>Este portfólio</h3>
+          <p>Site responsivo feito do zero, com tema de RPG e um teclado tocável.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+          <a class="quest-link" href="https://github.com/Iori-Nando/portfolio">Ver código <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="box quest">
+          <i class="quest-icone" data-icone="nota"></i>
+          <span class="status ok">CONCLUÍDA</span>
+          <h3>Landing page responsiva</h3>
+          <p>Apresentação de Canções &amp; Dragões, com player de trilhas sonoras geradas no navegador.</p>
+          <p class="stack">HTML · CSS · JavaScript · Web Audio API</p>
+          <a class="quest-link" href="landing-page/index.html">Explorar projeto <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="box quest">
+          <i class="quest-icone" data-icone="pergaminho"></i>
+          <span class="status ok">CONCLUÍDA</span>
+          <h3>Diário de Missões</h3>
+          <p>Uma lista de tarefas com progresso, XP e níveis para transformar planos em pequenas conquistas.</p>
+          <p class="stack">HTML · CSS · JavaScript · localStorage</p>
+          <a class="quest-link" href="diario-de-missoes/index.html">Explorar projeto <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="box quest">
+          <i class="quest-icone" data-icone="dado"></i>
+          <span class="status ok">CONCLUÍDA</span>
+          <h3>Ficha de RPG digital</h3>
+          <p>Uma ficha prática para acompanhar personagem, pontos de vida, atributos, rolagens e anotações.</p>
+          <p class="stack">HTML · CSS · JavaScript · localStorage</p>
+          <a class="quest-link" href="ficha-digital/index.html">Explorar projeto <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="box quest">
+          <i class="quest-icone" data-icone="lupa"></i>
+          <span class="status ok">CONCLUÍDA</span>
+          <h3>Redesign: Prefeitura Digital</h3>
+          <p>Estudo de caso de UX/UI com antes e depois clicáveis de um app de serviços municipais.</p>
+          <p class="stack">HTML · CSS · JavaScript · UX/UI</p>
+          <a class="quest-link" href="redesign-app/index.html">Explorar projeto <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="box quest pend">
+          <i class="quest-icone" data-icone="pocao"></i>
+          <span class="status sec">???</span>
+          <h3>Próxima missão</h3>
+          <p>Algo novo está sendo preparado na taverna. Volte em breve.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="historico">
+    <div class="wrap">
+      <h2>Histórico de aventuras</h2>
+      <ul class="hist">
+        <li>
+          <span class="quando">1 ano</span>
+          <div class="box">
+            <h3>Estagiário de TI · Prefeitura de Nova Cantu</h3>
+            <ul><li>Suporte técnico a usuários e apoio nas rotinas do setor</li><li>Manutenção de computadores e equipamentos</li></ul>
+          </div>
+        </li>
+        <li>
+          <span class="quando">1 ano</span>
+          <div class="box">
+            <h3>Jovem Aprendiz de TI · Serabi Gold</h3>
+            <ul><li>Organização do inventário de equipamentos de TI</li><li>Criação e manutenção de planilhas</li><li>Manutenção de impressoras e outros equipamentos</li></ul>
+          </div>
+        </li>
+        <li>
+          <span class="quando">Concluído</span>
+          <div class="box">
+            <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas · Uniasselvi</h3>
+            <ul><li>Cursos: Montagem e Manutenção de Computadores e Notebooks; Manutenção de Celulares e Smartphones (Escola Cursos Maringá)</li><li>Fundação Bradesco: Fundamentos de TI, Python (Básico) e Cultura Digital</li></ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="taverna" class="musica">
+    <div class="wrap">
+      <h2>Taverna</h2>
+      <div class="grade">
+        <div class="box">
+          <h3>Toque algo</h3>
+          <p>Música é a outra metade do meu bardo. Clique nas teclas ou use as teclas de A a K do teclado.</p>
+          <div class="teclado" id="teclado" role="group" aria-label="Teclado musical"></div>
+        </div>
+        <div class="box">
+          <h3>Teste de sorte</h3>
+          <p>Todo bom dev precisa de um d20.</p>
+          <div class="dado">
+            <button class="btn" id="rolar" type="button">Rolar d20</button>
+            <span id="resultado" aria-live="polite">–</span>
+          </div>
+          <p id="frase" style="margin-top:12px">Role para descobrir o destino do deploy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <h2>Convoque o grupo</h2>
+      <p style="color:var(--muted);max-width:52ch">Procuro uma oportunidade em front-end, desenvolvimento web, UX/UI ou TI. Me chame no WhatsApp ou passe no GitHub.</p>
+      <div class="acoes">
+        <a class="btn" href="https://wa.me/5544999323397">WhatsApp (44) 99932-3397</a>
+        <a class="btn alt" href="https://github.com/Iori-Nando">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="ano">2026</span> Fernando Iori Jukoski · Nova Cantu, PR</div></footer>
+
+<script src="pixel-icons.js"></script>
+<script>
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+/* Teclado musical (escala de Dó maior) */
+var notas=[['A',261.63,'a'],['S',293.66,'s'],['D',329.63,'d'],['F',349.23,'f'],['G',392.0,'g'],['H',440.0,'h'],['J',493.88,'j'],['K',523.25,'k']];
+var ctx=null, box=document.getElementById('teclado'), teclas={};
+function tocar(freq,el){
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='square';o.frequency.value=freq;
+    g.gain.setValueAtTime(.12,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.45);
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.45);
+  }catch(e){}
+  if(el){el.classList.add('on');setTimeout(function(){el.classList.remove('on')},150)}
+}
+notas.forEach(function(n){
+  var b=document.createElement('button');
+  b.className='tecla';b.type='button';b.textContent=n[0];
+  b.setAttribute('aria-label','Nota '+n[0]);
+  b.addEventListener('click',function(){tocar(n[1],b)});
+  box.appendChild(b);teclas[n[2]]=[n[1],b];
+});
+document.addEventListener('keydown',function(e){
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  var t=teclas[e.key.toLowerCase()];
+  if(t&&document.activeElement.tagName!=='INPUT')tocar(t[0],t[1]);
+});
+
+/* Dado d20 */
+var frases={1:'Falha crítica! O deploy foi na sexta-feira.',20:'Sucesso crítico! Passou em todos os testes de primeira.'};
+var rolando=false;
+document.getElementById('rolar').addEventListener('click',function(){
+  if(rolando)return; rolando=true;
+  var r=document.getElementById('resultado'), fr=document.getElementById('frase'), i=0;
+  var reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  r.classList.add('sacode');
+  var t=setInterval(function(){
+    r.textContent=Math.floor(Math.random()*20)+1; i++;
+    if(i>=10||reduz){
+      clearInterval(t);
+      var n=Math.floor(Math.random()*20)+1;
+      r.textContent=n; r.classList.remove('sacode');
+      fr.textContent=frases[n]||(n>=11?'Boa rolagem. O código compila e a página carrega.':'Rolagem baixa. Hora de abrir o console e investigar.');
+      rolando=false;
+    }
+  },70);
+});
+
+/* ===== Menu mobile ===== */
+var menuBtn=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
+function fechar(){menu.classList.remove('aberto');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Abrir menu')}
+menuBtn.addEventListener('click',function(){
+  var a=menu.classList.toggle('aberto');
+  menuBtn.setAttribute('aria-expanded',String(a));
+  menuBtn.setAttribute('aria-label',a?'Fechar menu':'Abrir menu');
+});
+menu.querySelectorAll('a').forEach(function(l){l.addEventListener('click',fechar)});
+
+/* ===== Barra de XP: enche conforme você rola a página ===== */
+var fill=document.getElementById('xp-fill'), ticking=false;
+function xp(){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  fill.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';
+  ticking=false;
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(xp)}},{passive:true});
+xp();
+
+/* ===== Ícones nos títulos, pontos de nível e revelação ao rolar ===== */
+var iconesH2={atributos:'escudo',missoes:'pergaminho',historico:'espada',taverna:'caneca',contato:'estrela'};
+Object.keys(iconesH2).forEach(function(id){
+  var h2=document.querySelector('#'+id+' h2');
+  if(h2&&window.PixelIcons){var s=document.createElement('span');s.className='h2-icone';s.innerHTML=PixelIcons.svg(iconesH2[id]);h2.insertBefore(s,h2.firstChild)}
+});
+document.querySelectorAll('.attr li').forEach(function(li){
+  var nv=li.querySelector('.nv'); if(!nv)return;
+  var n=parseInt(nv.textContent.replace(/\D/g,''),10)||0, p=document.createElement('span');
+  p.className='pips'; p.setAttribute('aria-hidden','true');
+  for(var i=0;i<5;i++){var b=document.createElement('b'); if(i<n){b.className='on';b.style.setProperty('--i',i)} p.appendChild(b)}
+  li.insertBefore(p,nv);
+});
+var alvos=document.querySelectorAll('section .box, section h2, .hist > li, .quest');
+var vistos=new Set();
+alvos.forEach(function(el){
+  if(el.classList.contains('rev'))return;
+  el.classList.add('rev');
+  var irmaos=Array.prototype.indexOf.call(el.parentNode.children,el);
+  el.style.setProperty('--d',Math.min(irmaos,5)*70+'ms');
+});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
+}else{document.querySelectorAll('.rev').forEach(function(el){el.classList.add('vis')})}
+
+/* ===== Menu: destaca a seção atual ===== */
+var links={};
+menu.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+if('IntersectionObserver' in window){
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.toggle('ativo',k===e.target.id)})}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(links).forEach(function(k){var s=document.getElementById(k); if(s)spy.observe(s)});
+}
+
+/* ===== Frase digitada no topo ===== */
+(function(){
+  var el=document.getElementById('digita');
+  var palavras=['Front-end','UX/UI','Desenvolvimento Web','TI'], pi=0, ci=0, apagando=false;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent='Front-end, UX/UI, Web e TI';return}
+  function passo(){
+    var p=palavras[pi];
+    ci+=apagando?-1:1;
+    el.textContent=p.slice(0,ci);
+    var espera=apagando?45:90;
+    if(!apagando&&ci===p.length){apagando=true;espera=1500}
+    else if(apagando&&ci===0){apagando=false;pi=(pi+1)%palavras.length;espera=350}
+    setTimeout(passo,espera);
+  }
+  passo();
+})();
+</script>
+</body>
+</html>

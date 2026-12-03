@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canções &amp; Dragões — A trilha sonora da sua mesa de RPG</title>
+  <meta name="description" content="Canções &amp; Dragões é um app fictício que toca a trilha sonora da sua sessão de RPG. Projeto de estudo de front-end com áudio gerado em código.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="cont topo-in">
+      <a class="marca px" href="#inicio">Canções &amp; Dragões</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" aria-label="Principal">
+        <a href="#cenas">Cenas</a>
+        <a href="#itens">Itens</a>
+        <a href="#como">Como funciona</a>
+        <a href="#classes">Classes</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="../index.html">← Portfólio</a>
+      </nav>
+      <a class="btn pequeno topo-cta" href="#guilda">Entrar na guilda</a>
+    </div>
+  </header>
+
+  <main id="principal">
+    <section class="hero" id="inicio">
+      <div class="cont hero-in">
+        <div>
+          <p class="eyebrow"><span></span> Para mestres que cansaram de procurar playlist</p>
+          <h1>A música certa,<br><em>na hora certa.</em></h1>
+          <p class="lead">A taverna lota, a floresta respira, a masmorra goteja e a batalha ruge. Escolha a cena e a trilha troca sozinha, enquanto você cuida do que importa: seus jogadores.</p>
+          <div class="acoes">
+            <a class="btn" href="#guilda">Entrar na guilda</a>
+            <a class="btn alt" href="#cenas">Conhecer as cenas</a>
+          </div>
+          <p class="hero-nota">Projeto fictício de estudo. Todo o som é gerado em código, sem arquivos de áudio.</p>
+        </div>
+
+        <!-- Player funcional: toca as trilhas geradas pelo script.js -->
+        <div class="box player" id="player" data-cena="taverna">
+          <div class="player-cabecalho">
+            <div><span class="player-sinal"></span><p>Ambiente ativo</p></div>
+            <span class="player-etiqueta px" id="cena-nome">Taverna</span>
+          </div>
+          <div class="eq" id="eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="cenas" role="group" aria-label="Escolher cena">
+            <button type="button" class="cena on" data-cena="taverna" aria-pressed="true"><i data-icone="caneca"></i>Taverna</button>
+            <button type="button" class="cena" data-cena="floresta" aria-pressed="false"><i data-icone="arvore"></i>Floresta</button>
+            <button type="button" class="cena" data-cena="masmorra" aria-pressed="false"><i data-icone="caveira"></i>Masmorra</button>
+            <button type="button" class="cena" data-cena="batalha" aria-pressed="false"><i data-icone="espada"></i>Batalha</button>
+          </div>
+          <div class="controles">
+            <button type="button" class="btn" id="tocar">▶ Tocar</button>
+            <label class="vol">Volume
+              <input type="range" id="volume" min="0" max="100" value="60">
+            </label>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite">Aperte Tocar e feche os olhos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" id="cenas">
+      <div class="cont">
+        <div class="bloco-topo">
+          <p class="rotulo">01 · Cenas</p>
+          <h2>Quatro lugares, quatro paisagens sonoras</h2>
+          <p class="bloco-intro">Cada cena mistura música e sons do ambiente. Aperte em Ouvir para escutar.</p>
+        </div>
+        <div class="cenas-grade">
+          <article class="box cena-card" data-cena="taverna">
+            <span class="icone-caixa"><i data-icone="caneca"></i></span>
+            <h3>Taverna</h3>
+            <p>Um alaúde animado, o murmúrio da clientela e o tilintar de canecas. Ideal para o primeiro encontro do grupo.</p>
+            <button type="button" class="btn alt ouvir" data-cena="taverna" aria-pressed="false">Ouvir</button>
+          </article>
+          <article class="box cena-card" data-cena="floresta">
+            <span class="icone-caixa"><i data-icone="arvore"></i></span>
+            <h3>Floresta</h3>
+            <p>Pássaros ao longe, folhas ao vento e uma melodia calma. Hora de viajar sem pressa.</p>
+            <button type="button" class="btn alt ouvir" data-cena="floresta" aria-pressed="false">Ouvir</button>
+          </article>
+          <article class="box cena-card" data-cena="masmorra">
+            <span class="icone-caixa"><i data-icone="caveira"></i></span>
+            <h3>Masmorra</h3>
+            <p>Gotas ecoando, vento grave e notas lentas. Cada passo faz alguém prender a respiração.</p>
+            <button type="button" class="btn alt ouvir" data-cena="masmorra" aria-pressed="false">Ouvir</button>
+          </article>
+          <article class="box cena-card" data-cena="batalha">
+            <span class="icone-caixa"><i data-icone="espada"></i></span>
+            <h3>Batalha</h3>
+            <p>Tambores, metal contra metal e uma melodia acelerada. Hora de rolar a iniciativa!</p>
+            <button type="button" class="btn alt ouvir" data-cena="batalha" aria-pressed="false">Ouvir</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" id="itens">
+      <div class="cont">
+        <div class="bloco-topo">
+          <p class="rotulo">02 · Itens do mestre</p>
+          <h2>Feito para quem narra com as duas mãos ocupadas</h2>
+        </div>
+        <div class="grade">
+          <article class="box recurso">
+            <span class="icone-caixa"><i data-icone="dado"></i></span>
+            <h3>Cena em um toque</h3>
+            <p>O grupo entrou na cripta? Um toque no celular e o clima muda, sem soltar os dados.</p>
+          </article>
+          <article class="box recurso">
+            <span class="icone-caixa"><i data-icone="nota"></i></span>
+            <h3>Sem cortes secos</h3>
+            <p>A música muda aos poucos, como a luz de uma vela se apagando. Ninguém sai da história.</p>
+          </article>
+          <article class="box recurso">
+            <span class="icone-caixa"><i data-icone="cristal"></i></span>
+            <h3>Funciona sem internet</h3>
+            <p>Acampamento, sítio ou porão sem sinal: as trilhas vão com você.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" id="como">
+      <div class="cont">
+        <div class="bloco-topo">
+          <p class="rotulo">03 · Como funciona</p>
+          <h2>Da preparação à sessão</h2>
+        </div>
+        <ol class="passos">
+          <li><h3>Escolha o clima</h3><p>Taverna, floresta, masmorra ou batalha. Cada uma já vem com seus sons.</p></li>
+          <li><h3>Monte a campanha</h3><p>Ordene as cenas na sequência em que você acha que elas vão acontecer (os jogadores vão mudar tudo, mas tudo bem).</p></li>
+          <li><h3>Deixe a música com a gente</h3><p>Na hora do jogo, é só tocar na cena. O resto é com os dados.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bloco" id="classes">
+      <div class="cont">
+        <div class="bloco-topo">
+          <p class="rotulo">04 · Classes</p>
+          <h2>Escolha sua classe</h2>
+        </div>
+        <div class="grade dois">
+          <article class="box">
+            <h3>Aventureiro</h3>
+            <p class="preco px">Grátis</p>
+            <ul><li>5 cenas por sessão</li><li>Trilhas básicas</li><li>Uso com internet</li></ul>
+          </article>
+          <article class="box destaque">
+            <h3>Mestre</h3>
+            <p class="preco px">R$ 14 <span>/mês</span></p>
+            <ul><li>Cenas ilimitadas</li><li>Todas as trilhas</li><li>Modo sem internet</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" id="duvidas">
+      <div class="cont estreito">
+        <div class="bloco-topo">
+          <p class="rotulo">05 · Dúvidas</p>
+          <h2>Perguntas de taverna</h2>
+        </div>
+        <details>
+          <summary>Preciso entender de música?</summary>
+          <p>Nem um pouco. Você escolhe o lugar e a gente cuida do clima.</p>
+        </details>
+        <details>
+          <summary>Funciona no celular, na mesa?</summary>
+          <p>Funciona. Os botões foram pensados para dedos de mestre no meio de uma cena.</p>
+        </details>
+        <details>
+          <summary>Este produto existe de verdade?</summary>
+          <p>Ainda não, e talvez nunca. É um projeto de estudo de HTML, CSS e JavaScript. Os sons são gerados em código pela Web Audio API.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="bloco" id="guilda">
+      <div class="cont estreito">
+        <div class="bloco-topo">
+          <p class="rotulo">06 · Guilda</p>
+          <h2>As portas da taverna ainda estão fechadas</h2>
+          <p class="bloco-intro">Deixe seu e-mail e a gente avisa quando elas abrirem.</p>
+        </div>
+        <form id="form" novalidate>
+          <label for="email" class="so-leitor">Seu e-mail</label>
+          <input id="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+          <button class="btn" type="submit">Entrar na guilda</button>
+        </form>
+        <p id="msg" class="msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="cont">Projeto de estudo por Fernando Iori Jukoski · <span id="ano">2026</span></div>
+  </footer>
+
+  <script src="../pixel-icons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

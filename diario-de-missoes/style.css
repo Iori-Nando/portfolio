@@ -1,0 +1,108 @@
+:root{
+  --bg:#17121F; --panel:#241B33; --panel2:#2E2342; --ink:#F3ECFF; --muted:#B5A6D1;
+  --line:#4A3A6B; --magenta:#FF5FA2; --gold:#FFD166; --teal:#4FE0C0; --sombra:#0C0812;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;
+  line-height:1.5;min-height:100vh;padding:32px 16px;
+  background-image:radial-gradient(var(--panel) 1px,transparent 1px);background-size:22px 22px;
+}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app{max-width:620px;margin:0 auto;display:grid;gap:20px}
+h1{font-family:'Chakra Petch',system-ui,sans-serif;font-size:clamp(2rem,6vw,2.8rem);color:var(--gold)}
+.box{background:var(--panel);border:3px solid var(--line);box-shadow:5px 5px 0 var(--sombra);padding:18px}
+.so-leitor{position:absolute;left:-9999px}
+
+/* Herói */
+.heroi-topo{display:flex;justify-content:space-between;font-family:'Chakra Petch',system-ui,sans-serif;font-size:1.1rem;margin-bottom:10px}
+.nivel{color:var(--teal)}
+.barra{height:18px;border:3px solid var(--line);background:var(--bg)}
+.barra-preenchida{height:100%;width:0;background:var(--magenta);transition:width .3s}
+.dica{margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+/* Formulário */
+.form{display:grid;gap:14px}
+
+
+.btn{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;font-size:1rem;padding:10px 18px;border:3px solid var(--ink);background:var(--magenta);color:var(--bg);cursor:pointer;box-shadow:4px 4px 0 var(--sombra)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sombra)}
+
+/* Filtros */
+.filtros{display:flex;gap:10px;flex-wrap:wrap}
+.filtro{font:inherit;font-weight:500;padding:6px 14px;background:var(--panel);color:var(--muted);border:2px solid var(--line);cursor:pointer}
+.filtro.ativo{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+
+/* Lista */
+.lista{list-style:none;display:grid;gap:12px}
+.item{display:flex;align-items:center;gap:12px;background:var(--panel);border:3px solid var(--line);padding:12px 14px}
+.item input[type="checkbox"]{width:22px;height:22px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+.item .texto{flex:1;overflow-wrap:anywhere}
+.item.feita .texto{text-decoration:line-through;color:var(--muted)}
+.item.feita{border-color:var(--teal)}
+.remover{background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;padding:0 6px}
+.remover:hover{color:var(--magenta)}
+.vazio{text-align:center;color:var(--muted);padding:20px}
+
+.rodape{font-size:.9rem;color:var(--muted)}
+.link{background:none;border:none;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){.barra-preenchida{transition:none}}
+
+/* ===== Navegação entre projetos e cabeçalho (adicionado) ===== */
+.app-header{display:grid;gap:10px}
+.projetos{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;font-size:.9rem}
+.projetos a{color:var(--gold);text-decoration:none;border:2px solid var(--line);background:var(--panel);padding:5px 10px}
+.projetos a:hover{border-color:var(--gold);color:var(--ink)}
+.sobretitulo{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;color:var(--teal);font-size:.95rem;margin-top:8px}
+.intro{color:var(--muted);max-width:52ch}
+.salvamento{display:block;margin-top:6px}
+
+/* ===== Formulário detalhado ===== */
+.form-titulo{font-size:1.2rem;color:var(--gold)}
+.form label{display:grid;gap:5px;font-size:.85rem;color:var(--muted)}
+.opc{font-weight:400;opacity:.8}
+.form input,.form textarea,.form select,.filtro-cat{font:inherit;color:var(--ink);background:var(--bg);border:3px solid var(--line);padding:9px 11px;width:100%;min-width:0}
+.form input:focus,.form textarea:focus,.form select:focus,.filtro-cat:focus{border-color:var(--gold);outline:none}
+.form textarea{resize:vertical}
+.form-linha{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cat-campo{display:flex;gap:8px}
+.mini{width:46px;flex-shrink:0;font-family:'Chakra Petch',system-ui,sans-serif;font-size:1.4rem;font-weight:700;background:var(--panel2);color:var(--ink);border:3px solid var(--line);cursor:pointer}
+.mini:hover{border-color:var(--gold)}
+.nova-cat{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;border:2px dashed var(--line);padding:12px}
+.nova-cat[hidden]{display:none}
+.filtro-cat{width:auto;padding:5px 10px;font-size:.9rem}
+@media (max-width:520px){.form-linha{grid-template-columns:1fr}}
+
+/* ===== Itens da lista ===== */
+.item{align-items:flex-start}
+.item input[type="checkbox"]{margin-top:3px}
+.corpo{flex:1;min-width:0;display:grid;gap:6px}
+.selos{display:flex;flex-wrap:wrap;gap:6px}
+.selo{font-size:.75rem;font-weight:700;padding:2px 8px;border:2px solid var(--line);color:var(--muted)}
+.selo.cat{color:var(--teal);border-color:var(--teal)}
+.selo.hoje{color:var(--gold);border-color:var(--gold)}
+.selo.atraso{color:var(--bg);background:var(--magenta);border-color:var(--magenta)}
+.desc{font-size:.9rem;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.item.feita .desc{opacity:.7}
+
+/* ===== Patente ===== */
+.patente{display:flex;align-items:center;gap:10px}
+.patente .pxi{width:2em;height:2em;color:var(--gold)}
+.patente-nome{color:var(--gold)}
+.aviso{margin-top:10px;min-height:1.5em;font-weight:700;color:var(--teal)}
+.aviso.piscar{animation:brilho 1.2s steps(6) 2}
+@keyframes brilho{50%{color:var(--gold);transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.aviso.piscar{animation:none}}
+
+/* ===== Layout responsivo: 1 coluna no celular, 2 colunas em telas largas ===== */
+.app{grid-template-columns:minmax(0,1fr)}
+.layout{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+input,select,textarea{min-width:0}
+.coluna{display:grid;gap:22px;align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+@media (min-width:980px){
+  .app{max-width:1080px}
+  .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+}
+@media (min-width:1500px){.app{max-width:1240px}}
+@media (min-width:980px){.layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}

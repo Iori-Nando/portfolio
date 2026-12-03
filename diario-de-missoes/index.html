@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diário de Missões | Fernando Jukoski</title>
+  <meta name="description" content="Organize suas tarefas como missões, acompanhe seu progresso e celebre cada pequena conquista.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <nav class="projetos" aria-label="Navegação entre projetos">
+        <a href="../index.html">← Portfólio</a>
+        <a href="../ficha-digital/index.html">Ficha digital <span aria-hidden="true">↗</span></a>
+      </nav>
+      <p class="sobretitulo">Seu espaço para tirar planos do papel</p>
+      <h1>Diário de Missões</h1>
+      <p class="intro">Um passo de cada vez também é progresso. Anote o que importa, marque suas conquistas e veja seu nível crescer.</p>
+    </header>
+
+    <!-- Painel do herói: nível e barra de XP -->
+    <div class="layout">
+      <div class="coluna">
+    <section class="heroi box" aria-label="Progresso do herói">
+      <div class="heroi-topo">
+        <span class="patente"><i id="patente-icone" data-icone="pergaminho"></i><span><span class="nivel">Nível <span id="nivel">1</span></span> · <span id="patente" class="patente-nome">Recruta</span></span></span>
+        <span id="xp-texto">0 / 5 XP</span>
+      </div>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="barra">
+        <div class="barra-preenchida" id="barra-preenchida"></div>
+      </div>
+      <p class="dica">Cada missão concluída vale 1 XP. A cada 5 XP você sobe de nível e ganha uma nova patente.</p>
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Formulário para criar nova missão -->
+    <form id="form" class="box form">
+      <h2 class="form-titulo">Nova missão</h2>
+      <label>Título
+        <input id="entrada" type="text" placeholder="Qual é a missão?" maxlength="80" autocomplete="off" required>
+      </label>
+      <label><span>Descrição <span class="opc">(opcional)</span></span>
+        <textarea id="descricao" rows="3" maxlength="300" placeholder="Detalhes, passos, observações..."></textarea>
+      </label>
+      <div class="form-linha">
+        <label>Categoria
+          <span class="cat-campo">
+            <select id="categoria"></select>
+            <button type="button" class="mini" id="nova-cat-btn" aria-label="Criar nova categoria" aria-expanded="false">+</button>
+          </span>
+        </label>
+        <label><span>Prazo <span class="opc">(opcional)</span></span>
+          <input id="prazo" type="date">
+        </label>
+      </div>
+      <div class="nova-cat" id="nova-cat" hidden>
+        <label>Nome da nova categoria
+          <input id="nova-cat-nome" type="text" maxlength="20" placeholder="Ex.: Música" autocomplete="off">
+        </label>
+        <button type="button" class="btn" id="nova-cat-ok">Criar</button>
+      </div>
+      <button type="submit" class="btn">Adicionar missão</button>
+    </form>
+      </div>
+      <div class="coluna">
+    <div class="filtros" role="group" aria-label="Filtrar missões">
+      <button class="filtro ativo" data-filtro="todas" type="button" aria-pressed="true">Todas</button>
+      <button class="filtro" data-filtro="pendentes" type="button" aria-pressed="false">Pendentes</button>
+      <button class="filtro" data-filtro="concluidas" type="button" aria-pressed="false">Concluídas</button>
+      <select id="filtro-categoria" class="filtro-cat" aria-label="Filtrar por categoria"></select>
+    </div>
+
+    <!-- Lista de missões -->
+    <ul id="lista" class="lista" aria-live="polite"></ul>
+    <p id="vazio" class="vazio" hidden>Nenhuma missão por aqui. Que tal criar a primeira?</p>
+
+    <footer class="rodape"><span id="contador">0 missões pendentes</span> · <button type="button" id="limpar" class="link">Limpar concluídas</button><span class="salvamento">Seus dados ficam salvos neste navegador.</span></footer>
+      </div>
+    </div>
+  </main>
+
+  <script src="../pixel-icons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

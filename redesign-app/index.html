@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prefeitura Digital – Estudo de caso de UX/UI</title>
+  <meta name="description" content="Estudo de caso: redesign de um app de serviços da prefeitura, com antes e depois interativos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap topo">
+    <a class="voltar" href="../index.html">← Portfólio</a>
+    <a class="voltar" href="../landing-page/index.html">Canções &amp; Dragões ↗</a>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p class="rotulo">Estudo de caso · UX/UI</p>
+      <h1>Prefeitura Digital</h1>
+      <p class="lead">Um app de serviços municipais redesenhado em torno de uma pergunta simples: <strong>o que o cidadão precisa resolver hoje?</strong></p>
+      <dl class="ficha-projeto">
+        <div><dt>Tipo</dt><dd>Projeto de estudo (app fictício)</dd></div>
+        <div><dt>Papel</dt><dd>UX/UI e front-end</dd></div>
+        <div><dt>Ferramentas</dt><dd>HTML, CSS e JavaScript</dd></div>
+        <div><dt>Foco</dt><dd>Reportar problema e acompanhar pedido</dd></div>
+      </dl>
+    </section>
+
+    <section id="problema">
+      <p class="rotulo">01 · O problema</p>
+      <h2>Serviço público não pode exigir um manual</h2>
+      <p class="texto">Portais e apps de prefeituras costumam organizar tudo pelo <strong>organograma interno</strong> (secretarias, setores, tipos de requerimento) e não pelo que a pessoa quer fazer. O resultado são telas lotadas, formulários enormes e status que só quem trabalha lá entende.</p>
+      <p class="texto">Este estudo parte de problemas comuns desse tipo de produto. O "antes" é uma versão fictícia que reúne esses problemas. Não é o app de nenhuma cidade real.</p>
+    </section>
+
+    <section id="comparar">
+      <p class="rotulo">02 · Antes e depois</p>
+      <h2>Compare a mesma tarefa nos dois apps</h2>
+      <div class="seg" role="group" aria-label="Escolha uma tarefa para comparar">
+        <button type="button" data-tela="inicio" aria-pressed="true">Tela inicial</button>
+        <button type="button" data-tela="reportar" aria-pressed="false">Reportar problema</button>
+        <button type="button" data-tela="acompanhar" aria-pressed="false">Acompanhar pedido</button>
+      </div>
+
+      <div class="fones">
+        <figure>
+          <figcaption class="legenda antes-l">Antes</figcaption>
+          <div class="fone antes" role="group" aria-label="Protótipo do app antigo">
+            <div class="tela ativa" data-t="inicio">
+              <div class="a-topo">PREFEITURA MUNICIPAL<small>Portal do Cidadão</small></div>
+              <div class="a-aviso">AVISO: prazo do IPTU 2026 prorrogado conforme Decreto nº 1.234/2026. Clique aqui para mais informações.</div>
+              <div class="a-grade">
+                <span>Tributos</span><span>Protocolo</span><span>Requeri-mentos</span><span>Alvará</span>
+                <span>Certidões</span><span>Ouvidoria</span><span>Obras</span><span>Saúde</span>
+                <span>Educação</span><span>Notícias</span><span>Contato</span><span>Legis-lação</span>
+                <span>Transpa-rência</span><span>Cadastro</span><span>Agenda</span><span>Outros</span>
+              </div>
+            </div>
+            <div class="tela" data-t="reportar">
+              <div class="a-topo">OUVIDORIA<small>Formulário de Manifestação</small></div>
+              <form class="a-form" onsubmit="return false">
+                <label>Tipo de manifestação *<select><option>Selecione</option></select></label>
+                <label>Secretaria responsável *<select><option>Selecione</option></select></label>
+                <label>Assunto *<input type="text"></label>
+                <label>Descrição detalhada *<textarea rows="3"></textarea></label>
+                <label>CEP *<input type="text"></label>
+                <label>Logradouro *<input type="text"></label>
+                <label>Nº *<input type="text"></label>
+                <label>Bairro *<input type="text"></label>
+                <label>Ponto de referência<input type="text"></label>
+                <label>CPF *<input type="text"></label>
+                <label>Nome completo *<input type="text"></label>
+                <label>E-mail *<input type="text"></label>
+                <label>Telefone *<input type="text"></label>
+                <label>Anexar arquivo (PDF ou JPG, máx. 2MB)<input type="file"></label>
+                <label class="a-check"><input type="checkbox"> Li e aceito os termos de uso</label>
+                <button type="submit">ENVIAR MANIFESTAÇÃO</button>
+              </form>
+            </div>
+            <div class="tela" data-t="acompanhar">
+              <div class="a-topo">CONSULTA DE PROTOCOLO<small>Portal do Cidadão</small></div>
+              <table class="a-tab">
+                <tr><th>Protocolo</th><th>Situação</th></tr>
+                <tr><td>2026/00012345</td><td>EM TRAMITAÇÃO - SETOR 3 - DEPTO OBRAS</td></tr>
+                <tr><td>2026/00009871</td><td>ENCAMINHADO P/ ANÁLISE TÉCNICA</td></tr>
+                <tr><td>2025/00044120</td><td>ARQUIVADO</td></tr>
+              </table>
+              <p class="a-nota">Dúvidas? Dirija-se ao setor de protocolo, de segunda a sexta, das 8h às 11h30.</p>
+            </div>
+          </div>
+        </figure>
+
+        <figure>
+          <figcaption class="legenda depois-l">Depois</figcaption>
+          <div class="fone depois" role="group" aria-label="Protótipo do app redesenhado">
+            <div class="tela ativa" data-t="inicio">
+              <div class="d-conteudo">
+                <p class="d-ola">Olá! 👋</p>
+                <h3>O que você precisa hoje?</h3>
+                <div class="d-busca">Buscar um serviço…</div>
+                <div class="d-tarefas">
+                  <button type="button" class="d-card destaque" data-ir="reportar"><b>Reportar um problema</b><span>Buraco, lâmpada, lixo…</span></button>
+                  <button type="button" class="d-card" data-ir="acompanhar"><b>Acompanhar pedidos</b><span>Veja em que etapa está</span></button>
+                  <button type="button" class="d-card" tabindex="-1"><b>2ª via de IPTU</b><span>Em 2 toques</span></button>
+                  <button type="button" class="d-card" tabindex="-1"><b>Agendar atendimento</b><span>Sem fila</span></button>
+                </div>
+                <div class="d-recente">
+                  <small>Seu pedido mais recente</small>
+                  <b>Lâmpada queimada · Rua das Flores</b>
+                  <span class="d-status">Em análise · resposta até 12/12</span>
+                  <div class="d-barra"><i style="width:40%"></i></div>
+                </div>
+              </div>
+              <nav class="d-nav"><b>Início</b><span>Pedidos</span><span>Perfil</span></nav>
+            </div>
+
+            <div class="tela" data-t="reportar">
+              <div class="d-conteudo" id="wizard">
+                <div class="d-passo-topo"><button type="button" class="d-voltar" id="w-voltar" aria-label="Voltar">←</button><span id="w-contador">Passo 1 de 3</span></div>
+                <div class="d-barra"><i id="w-barra" style="width:33%"></i></div>
+
+                <div class="w-passo" data-passo="1">
+                  <h3>O que aconteceu?</h3>
+                  <div class="d-chips" role="group" aria-label="Tipo de problema">
+                    <button type="button" aria-pressed="false">🕳️ Buraco na rua</button>
+                    <button type="button" aria-pressed="false">💡 Lâmpada queimada</button>
+                    <button type="button" aria-pressed="false">🗑️ Lixo acumulado</button>
+                    <button type="button" aria-pressed="false">❓ Outro</button>
+                  </div>
+                </div>
+                <div class="w-passo" data-passo="2" hidden>
+                  <h3>Onde fica?</h3>
+                  <button type="button" class="d-btn sec">📍 Usar minha localização</button>
+                  <div class="d-campo">Ou digite o endereço</div>
+                  <button type="button" class="d-btn sec">📷 Adicionar uma foto (opcional)</button>
+                </div>
+                <div class="w-passo" data-passo="3" hidden>
+                  <h3>Confira e envie</h3>
+                  <div class="d-resumo"><span>Problema</span><b id="w-tipo">–</b><span>Local</span><b>Localização atual</b></div>
+                  <p class="d-nota">Você não precisa informar CPF para reportar. Avisamos por notificação quando houver novidade.</p>
+                </div>
+                <div class="w-passo" data-passo="4" hidden>
+                  <div class="d-ok">✓</div>
+                  <h3>Pedido enviado!</h3>
+                  <p class="d-nota">Seu protocolo é <b>#0042</b>. Respondemos em até 5 dias úteis.</p>
+                  <button type="button" class="d-btn" data-ir="acompanhar">Acompanhar pedido</button>
+                </div>
+                <button type="button" class="d-btn" id="w-prox" disabled>Continuar</button>
+              </div>
+            </div>
+
+            <div class="tela" data-t="acompanhar">
+              <div class="d-conteudo">
+                <h3>Seus pedidos</h3>
+                <div class="d-recente">
+                  <b>Lâmpada queimada · Rua das Flores</b>
+                  <span class="d-status">Em análise</span>
+                  <ol class="d-linha">
+                    <li class="feito"><b>Recebido</b><span>03/12 · 09:14</span></li>
+                    <li class="atual"><b>Em análise</b><span>Nossa equipe vai avaliar o local. Resposta até 12/12.</span></li>
+                    <li><b>Equipe a caminho</b></li>
+                    <li><b>Resolvido</b></li>
+                  </ol>
+                </div>
+              </div>
+              <nav class="d-nav"><span>Início</span><b>Pedidos</b><span>Perfil</span></nav>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="numeros" aria-label="Comparação em números">
+        <div><b>16 → 4</b><span>opções na tela inicial</span></div>
+        <div><b>14 → 3</b><span>campos para reportar (o CPF deixou de ser obrigatório)</span></div>
+        <div><b>1 → 3</b><span>passos curtos, em vez de uma tela longa</span></div>
+        <div><b>0 → 4</b><span>etapas visíveis no acompanhamento</span></div>
+      </div>
+      <p class="texto pequeno">Os números comparam as duas telas desenhadas neste estudo. Não são resultados de teste com usuários.</p>
+    </section>
+
+    <section id="heuristicas">
+      <p class="rotulo">03 · Análise</p>
+      <h2>O que estava errado, segundo as heurísticas de Nielsen</h2>
+      <div class="tabela-rolagem">
+        <table class="tab">
+          <thead><tr><th>Heurística</th><th>Problema no antes</th><th>Solução no depois</th></tr></thead>
+          <tbody>
+            <tr><td>Visibilidade do status</td><td>"Em tramitação - setor 3" não diz o que acontece nem quando termina.</td><td>Linha do tempo com etapa atual e prazo em linguagem simples.</td></tr>
+            <tr><td>Linguagem do usuário</td><td>Termos internos: protocolo, requerimento, manifestação, secretaria responsável.</td><td>Verbos e situações reais: "Reportar um problema", "Lâmpada queimada".</td></tr>
+            <tr><td>Reconhecer em vez de lembrar</td><td>O cidadão precisa saber qual secretaria cuida de cada coisa.</td><td>Ele escolhe o problema, e o app encaminha ao setor certo.</td></tr>
+            <tr><td>Design minimalista</td><td>16 atalhos pequenos e um aviso longo competem pela atenção.</td><td>4 tarefas grandes, com a principal em destaque.</td></tr>
+            <tr><td>Prevenção de erros</td><td>14 campos numa tela só, com muitos asteriscos.</td><td>Um passo por vez, com botão desligado até a escolha ser feita.</td></tr>
+            <tr><td>Eficiência</td><td>Dados que o app já pode obter (endereço, CPF) são pedidos à mão.</td><td>Localização por GPS e sem CPF para reportar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="decisoes">
+      <p class="rotulo">04 · Decisões</p>
+      <h2>Quatro princípios do redesign</h2>
+      <div class="grade">
+        <article class="cartao"><h3>Tarefas antes de departamentos</h3><p>A tela inicial responde "o que você precisa hoje?" e não "qual secretaria você procura?".</p></article>
+        <article class="cartao"><h3>Um passo por vez</h3><p>Dividir o formulário reduz o esforço e mostra o progresso, o que dá segurança a quem tem pouca prática com o celular.</p></article>
+        <article class="cartao"><h3>Status em português</h3><p>Cada etapa diz o que está acontecendo e até quando. Ninguém precisa ir ao balcão perguntar.</p></article>
+        <article class="cartao"><h3>Acessível por padrão</h3><p>Botões grandes (mínimo de 48px), texto de 16px ou mais, alto contraste e rótulos claros para leitores de tela.</p></article>
+      </div>
+    </section>
+
+    <section id="proximos">
+      <p class="rotulo">05 · Próximos passos</p>
+      <h2>O que falta para validar</h2>
+      <p class="texto">Uma análise heurística mostra onde estão os problemas, mas não prova que o novo desenho funciona. Os próximos passos seriam:</p>
+      <ul class="lista">
+        <li>Testar o protótipo com 5 pessoas de perfis diferentes, incluindo idosos, e medir o tempo para reportar um problema.</li>
+        <li>Comparar com o app antigo na mesma tarefa.</li>
+        <li>Revisar o fluxo com um servidor da prefeitura, para checar o que o sistema consegue encaminhar automaticamente.</li>
+      </ul>
+      <p class="texto"><strong>Resultados do teste:</strong> <em>a preencher quando o teste for feito.</em></p>
+    </section>
+  </main>
+
+  <footer class="wrap rodape">Projeto de estudo por Fernando Iori Jukoski · <span id="ano">2026</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
