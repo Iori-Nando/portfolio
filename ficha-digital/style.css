@@ -1,0 +1,115 @@
+:root{
+  --bg:#17121F; --panel:#241B33; --panel2:#2E2342; --ink:#F3ECFF; --muted:#B5A6D1;
+  --line:#4A3A6B; --magenta:#FF5FA2; --gold:#FFD166; --teal:#4FE0C0; --sombra:#0C0812;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;
+  line-height:1.5;min-height:100vh;padding:32px 16px;
+  background-image:radial-gradient(var(--panel) 1px,transparent 1px);background-size:22px 22px;
+}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app{max-width:760px;margin:0 auto;display:grid;gap:22px}
+h1,h2,h3{font-family:'Chakra Petch',system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,2.8rem);color:var(--gold)}
+h2{font-size:1.3rem;color:var(--gold);margin-bottom:12px}
+h3{font-size:1.05rem;margin:14px 0 6px}
+.dica{font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--muted);font-weight:400}
+.box{background:var(--panel);border:3px solid var(--line);box-shadow:5px 5px 0 var(--sombra);padding:18px}
+
+label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:3px solid var(--line);padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+textarea{resize:vertical}
+
+.identidade{display:grid;grid-template-columns:2fr 2fr 1fr;gap:14px}
+
+/* Vida */
+.vida-linha{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:12px}
+.vida-num{display:flex;align-items:center;gap:8px;font-family:'Chakra Petch',system-ui,sans-serif;font-size:1.6rem}
+.vida-num input{width:72px;text-align:center;font-family:inherit;font-size:1.3rem}
+.mini{width:44px;height:44px;font-family:'Chakra Petch',system-ui,sans-serif;font-size:1.5rem;background:var(--panel2);color:var(--ink);border:3px solid var(--line);cursor:pointer}
+.mini:active{background:var(--line)}
+.barra{height:18px;border:3px solid var(--line);background:var(--bg)}
+.barra-preenchida{height:100%;width:100%;background:var(--teal);transition:width .25s,background .25s}
+
+/* Atributos */
+.atributos{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:14px}
+.atributo{background:var(--panel);border:3px solid var(--line);box-shadow:4px 4px 0 var(--sombra);padding:10px;text-align:center}
+.atributo .nome{font-family:'Chakra Petch',system-ui,sans-serif;color:var(--muted);font-size:.95rem}
+.atributo .mod{display:block;width:100%;font-family:'Chakra Petch',system-ui,sans-serif;font-size:2rem;color:var(--gold);background:none;border:none;cursor:pointer;padding:2px 0}
+.atributo .mod:hover{color:var(--magenta)}
+.atributo input{text-align:center;padding:4px}
+
+/* Dados */
+.controles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.btn{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;font-size:1.05rem;padding:11px 22px;border:3px solid var(--ink);background:var(--magenta);color:var(--bg);cursor:pointer;box-shadow:4px 4px 0 var(--sombra)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sombra)}
+.resultado{font-family:'Chakra Petch',system-ui,sans-serif;font-size:1.5rem;color:var(--gold);margin-top:16px}
+.historico{list-style:none;display:grid;gap:4px;color:var(--muted);font-size:.9rem}
+.historico li:first-child{color:var(--ink)}
+.historico:empty::before{content:"Nenhuma rolagem ainda.";font-size:.9rem}
+
+.rodape{font-size:.85rem;color:var(--muted)}
+.link{background:none;border:none;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){.barra-preenchida{transition:none}}
+
+/* ===== Navegação entre projetos e cabeçalho (adicionado) ===== */
+.app-header{display:grid;gap:10px}
+.projetos{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;font-size:.9rem}
+.projetos a{color:var(--gold);text-decoration:none;border:2px solid var(--line);background:var(--panel);padding:5px 10px}
+.projetos a:hover{border-color:var(--gold);color:var(--ink)}
+.sobretitulo{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;color:var(--teal);font-size:.95rem;margin-top:8px}
+.intro{color:var(--muted);max-width:52ch}
+.secao-dica{color:var(--muted);font-size:.9rem;margin:-6px 0 12px}
+h2 .dica{display:block;margin-top:4px}
+.rodape{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ===== Campos numéricos sem as setinhas laterais ===== */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+/* ===== Rolador animado ===== */
+.controles .btn{grid-column:1/-1}
+.resultado-linha{display:flex;align-items:center;gap:18px;margin-top:18px;flex-wrap:wrap}
+.resultado-linha .resultado{margin:0;flex:1;min-width:200px;font-size:1.25rem}
+.dado-visual{width:88px;height:88px;display:grid;place-items:center;background:var(--panel2);border:3px solid var(--gold);box-shadow:4px 4px 0 var(--sombra);font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;font-size:1.9rem;color:var(--gold)}
+.dado-visual.rolando{animation:sacudir .4s steps(5) infinite;border-color:var(--magenta);color:var(--magenta)}
+@keyframes sacudir{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(16deg) translateY(-10px)}50%{transform:rotate(-14deg) translateY(0)}75%{transform:rotate(10deg) translateY(-6px)}100%{transform:rotate(0) translateY(0)}}
+
+/* ===== Habilidades ===== */
+.habilidades{display:grid;gap:16px}
+.habilidade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;border:2px dashed var(--line);padding:14px}
+.habilidade .hab-nome{grid-column:1/-1}
+.habilidade .btn{grid-column:1/-1}
+
+@media (prefers-reduced-motion:reduce){.dado-visual.rolando{animation:none}}
+
+/* ===== Layout responsivo: 1 coluna no celular, 2 colunas em telas largas ===== */
+.app{grid-template-columns:minmax(0,1fr)}
+.layout{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+input,select,textarea{min-width:0}
+.coluna{display:grid;gap:22px;align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+@media (min-width:980px){
+  .app{max-width:1080px}
+  .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+}
+@media (min-width:1500px){.app{max-width:1240px}}
+
+/* ===== Histórico de rolagens ===== */
+.hist-topo{display:flex;justify-content:space-between;align-items:center}
+.hist-topo h3{margin:14px 0 6px}
+.historico{gap:8px;font-size:inherit}
+.historico li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:8px 12px;background:var(--bg);border-left:4px solid var(--line);color:inherit}
+.historico li:first-child{border-left-color:var(--gold)}
+.h-titulo{font-weight:700;font-size:.9rem;color:var(--ink)}
+.h-conta{grid-column:1;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.h-total{grid-column:2;grid-row:1/3;font-family:'Chakra Petch',system-ui,sans-serif;font-size:1.5rem;color:var(--gold)}
+.historico li:not(:first-child) .h-total{color:var(--muted)}
+@media (max-width:560px){.identidade{grid-template-columns:1fr 1fr}.identidade label:first-child{grid-column:1/-1}}
+
+/* ===== Ajustes finos ===== */
+.atributos{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:339px){.atributos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.habilidade{grid-template-columns:repeat(2,minmax(0,1fr))}}

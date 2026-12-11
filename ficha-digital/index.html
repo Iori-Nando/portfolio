@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de RPG Digital | Fernando Jukoski</title>
+  <meta name="description" content="Organize seu personagem de RPG: atributos, pontos de vida, rolagens e anotações em um só lugar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <nav class="projetos" aria-label="Navegação entre projetos">
+        <a href="../index.html">← Portfólio</a>
+        <a href="../diario-de-missoes/index.html">Diário de missões <span aria-hidden="true">↗</span></a>
+      </nav>
+      <p class="sobretitulo">Sua aventura, em um só lugar</p>
+      <h1>Ficha de Personagem</h1>
+      <p class="intro">Registre os detalhes do seu herói, acompanhe a jornada e deixe as contas com a ficha. Suas informações ficam salvas neste navegador.</p>
+    </header>
+
+    <div class="layout">
+      <div class="coluna">
+    <!-- Identidade -->
+    <section class="box identidade">
+      <label>Nome do personagem<input id="nome" type="text" maxlength="40" placeholder="Ex.: Lyra Ventorruna"></label>
+      <label>Classe<input id="classe" type="text" maxlength="30" placeholder="Ex.: Barda"></label>
+      <label>Nível<input id="nivel" type="number" min="1" max="20" value="1"></label>
+    </section>
+
+    <!-- Pontos de vida -->
+    <section class="box vida">
+      <h2>Pontos de vida</h2>
+      <p class="secao-dica">Ajuste sua vida durante a aventura.</p>
+      <div class="vida-linha">
+        <button class="mini" type="button" id="menos" aria-label="Perder 1 ponto de vida">−</button>
+        <span class="vida-num"><input id="hp" type="number" min="0" value="10" aria-label="Vida atual"> / <input id="hpmax" type="number" min="1" value="10" aria-label="Vida máxima"></span>
+        <button class="mini" type="button" id="mais" aria-label="Recuperar 1 ponto de vida">+</button>
+      </div>
+      <div class="barra" role="progressbar" aria-label="Pontos de vida" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><div id="hpbarra" class="barra-preenchida"></div></div>
+    </section>
+
+    <!-- Atributos: o modificador é calculado automaticamente -->
+    <section aria-label="Atributos">
+      <h2>Atributos <span class="dica">Clique no modificador para fazer um teste de d20.</span></h2>
+      <div class="atributos" id="atributos"></div>
+    </section>
+
+    <!-- Anotações -->
+    <section class="box">
+      <h2>Anotações</h2>
+      <label class="so-leitor" for="notas">Anotações do personagem</label>
+      <textarea id="notas" rows="5" placeholder="Equipamentos, história, magias, ideias para a próxima sessão..."></textarea>
+    </section>
+
+      </div>
+      <div class="coluna">
+    <!-- Rolador de dados -->
+    <section class="box dados">
+      <h2>Rolador de dados</h2>
+      <p class="secao-dica">Escolha o dado e os bônus da sua jogada.</p>
+      <div class="controles">
+        <label>Quantidade<input id="qtd" type="number" min="1" max="20" value="1"></label>
+        <label>Dado
+          <select id="lados">
+            <option value="4">d4</option><option value="6">d6</option><option value="8">d8</option>
+            <option value="10">d10</option><option value="12">d12</option>
+            <option value="20" selected>d20</option><option value="100">d100</option>
+          </select>
+        </label>
+        <label>Atributo
+          <select id="atributo-dado"><option value="">Nenhum</option></select>
+        </label>
+        <label>Bônus<input id="bonus" type="number" value="0"></label>
+        <button class="btn" type="button" id="rolar">Rolar</button>
+      </div>
+      <div class="resultado-linha">
+        <div class="dado-visual" id="dado-visual" aria-hidden="true"><span id="dado-num">20</span></div>
+        <p class="resultado" id="resultado" aria-live="polite">Pronto para rolar.</p>
+      </div>
+      <div class="hist-topo"><h3>Histórico</h3><button type="button" id="limpar-hist" class="link">Limpar</button></div>
+      <ul id="historico" class="historico"></ul>
+    </section>
+
+    <!-- Habilidades -->
+    <section class="box" aria-label="Habilidades">
+      <h2>Habilidades</h2>
+      <p class="secao-dica">Crie até 3 habilidades. Cada uma rola seus dados e, se quiser, soma um atributo.</p>
+      <div id="habilidades" class="habilidades"></div>
+    </section>
+
+      </div>
+    </div>
+
+    <footer class="rodape"><span>Salvo automaticamente neste navegador.</span><button type="button" id="resetar" class="link">Apagar ficha</button></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
